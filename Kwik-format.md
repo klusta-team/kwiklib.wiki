@@ -169,7 +169,7 @@ This text file (written in a tiny subset of Python) contains all parameters nece
 This file is converted into JSON before being saved within the KLX file.
 
     EXPERIMENT_NAME = 'myexperiment'
-    INPUT_FILES = ['n6mab041109blahblah1.ns5', 'n6mab041109blahblah2.ns5']
+    RAW_DATA_FILES = ['n6mab041109blahblah1.ns5', 'n6mab041109blahblah2.ns5']
     PRB_FILE = 'buzsaki32.probe'
     SAMPLING_FREQUENCY = 20000.
     DEAD_CHANNELS = [2, 5]
