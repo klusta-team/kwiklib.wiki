@@ -102,7 +102,7 @@ This JSON text file contains aesthetic information about the channel and cluster
                  {"channel": 4, "group": 0},
                  {"channel": 5, "group": 0},
                  {"channel": 6, "group": 0},
-                 {"channel": 7, "group": 1, "name": "ch7", "ypos", 0.25},
+                 {"channel": 7, "group": 1, "name": "ch7", "ypos": 0.25},
                  {"channel": 8, "group": 2, "name": "Sync Pulse", "visible": false}
             ],
             
@@ -172,7 +172,7 @@ This file is converted into JSON before being saved within the KWIK file.
     RAW_DATA_FILES = ['n6mab041109blahblah1.ns5', 'n6mab041109blahblah2.ns5']
     PRB_FILE = 'buzsaki32.probe'
     SAMPLING_FREQUENCY = 20000.
-    DEAD_CHANNELS = [2, 5]
+    IGNORED_CHANNELS = [2, 5]
     NBITS = 16
     VOLTAGE_GAIN = 10.
     WAVEFORMS_NSAMPLES = 32  # or a dictionary {shank: nsamples}
