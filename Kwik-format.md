@@ -103,7 +103,7 @@ This JSON text file contains aesthetic information about the channel and cluster
                  {"channel": 5, "group": 0},
                  {"channel": 6, "group": 0},
                  {"channel": 7, "group": 1, "name": "ch7", "ypos", 0.25},
-                 {"channel": 8, "group": 2, "name": "Sync Pulse", "voltage_gain_multiplier": 1.2, "visible": false}
+                 {"channel": 8, "group": 2, "name": "Sync Pulse", "visible": false}
             ],
             
         "groups_of_channels":
