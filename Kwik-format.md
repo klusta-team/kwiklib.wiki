@@ -171,11 +171,12 @@ This file is converted into JSON before being saved within the KWIK file.
     EXPERIMENT_NAME = 'myexperiment'
     RAW_DATA_FILES = ['n6mab041109blahblah1.ns5', 'n6mab041109blahblah2.ns5']
     PRB_FILE = 'buzsaki32.probe'
+    NCHANNELS = 32
     SAMPLING_FREQUENCY = 20000.
     IGNORED_CHANNELS = [2, 5]
     NBITS = 16
     VOLTAGE_GAIN = 10.
-    WAVEFORMS_NSAMPLES = 32  # or a dictionary {shank: nsamples}
+    WAVEFORMS_NSAMPLES = 20  # or a dictionary {shank: nsamples}
     FETDIM = 3  # or a dictionary {shank: fetdim}
     # ...
     
