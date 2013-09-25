@@ -1,3 +1,15 @@
+**IMPORTANT NOTICE**: this file format specification is not finalized yet
+
+## Decisions after e-mail discussions late August
+
+  * KWA becomes the central file of the specification, needs a change name (probably KWIK)
+  * It's a JSON file, containing ALL metadata, scientific and non-scientific, about all files, and all stages, and aesthetic information as well.
+  * A data set is useless without this central file (like the XML in the Klusters file format).
+  * There is no data duplication in the metadata, as there is no metadata whatsoever in all the other files (KWX, KWD...)
+  * The new file formats are saved in a subfolder by default. This subfolder will contain KWA, KWX, KWD.
+  * The PRM, PRB files are necessary when creating the files at first, and do *not* reside in the subfolder.
+
+
 Overview
 --------
 
