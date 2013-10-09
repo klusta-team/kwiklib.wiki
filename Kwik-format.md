@@ -172,7 +172,6 @@ These files are provided by the user to the programs, which uses them to process
 This JSON text file describes the probe used for the experiment: its geometry, its topology, and the dead channels.
 
     {
-        "dead_channels": [2, 6],
         "shanks": 
             [
                 {
