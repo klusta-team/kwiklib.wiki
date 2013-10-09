@@ -33,6 +33,7 @@ File format specification
       * the **KWIK** file contains the **metadata**
       * the **KWX** file contains the **spiking data**
       * the **KWD** files contain the **(un)filtered data**
+      * the **KWE** file contain the **events**
 
   * Non-scientific **visualization-related metadata** is also stored in the **KWIK** file (a JSON text-based file).
       
@@ -93,6 +94,19 @@ The HDF5 **KWD** files contain all non-spiking (raw or filtered) information.
   
   * `.low.KWD`:
       * `/data_low`: low-pass filered data
+
+      
+#### KWE
+
+The HDF5 **KWE** file contains the events.
+
+  * `/events`: *table*, one row = one event, and the following columns:
+      * `sample`: UInt64, the time sample of the event
+      * `event_type`: the ID of the event type, corresponding to the `event_types` table
+      * `recordingID`: the recording ID
+      
+  * `/event_types`: *table*, one row = one event type, and the following columns:
+      * `name`: String(128), name of the event type
 
 
 #### KWIK
