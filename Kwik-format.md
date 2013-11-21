@@ -65,8 +65,8 @@ Below is the structure of the KWIK file.Everything is a group, except fields wit
                 time_fractional* [N-long EArray of UInt8]
                 recording* [N-long EArray of UInt16]
                 clusters
+                    main* [N-long EArray of UInt32]
                     original* [N-long EArray of UInt32]
-                    manual* [N-long EArray of UInt32]
                 features_masks
                     hdf5_path* [='{kwx}/channel_groups/X/features_masks']
                 waveforms_raw
