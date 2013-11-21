@@ -54,7 +54,7 @@ Below is the structure of the KWIK file.Everything is a group, except fields wit
                     kwd_index*
                     ignored*
                     position* (in microns relative to the whole multishank probe)
-                    voltage_gain*
+                    voltage_gain* (in microvolts)
                     display_threshold*
                     application_data
                         klustaviewa
@@ -64,8 +64,9 @@ Below is the structure of the KWIK file.Everything is a group, except fields wit
                 time_samples* [N-long EArray of UInt64]
                 time_fractional* [N-long EArray of UInt8]
                 recording* [N-long EArray of UInt16]
-                cluster* [N-long EArray of UInt32]
-                cluster_original* [N-long EArray of UInt32]
+                clusters
+                    original* [N-long EArray of UInt32]
+                    manual* [N-long EArray of UInt32]
                 features_masks
                     hdf5_path* [='{kwx}/channel_groups/X/features_masks']
                 waveforms_raw
@@ -125,6 +126,7 @@ Below is the structure of the KWIK file.Everything is a group, except fields wit
 
 The **KWX** file contains spike-sorting-related information.
 
+    /kwik_version* [=2]
     /channel_groups
         [X]
             features_masks* [(N x NFEATURES x 2) EArray of Float32]
@@ -135,6 +137,7 @@ The **KWX** file contains spike-sorting-related information.
 
 The **KWD** files contain the original recordings (raw and filtered). Each file among the `.raw`, `.high` and `.low` contains:
 
+    /kwik_version* [=2]
     /recordings
         [X]
             data* [(NSAMPLES x NCHANNELS) EArray of Int16]
