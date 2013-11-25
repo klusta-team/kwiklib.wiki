@@ -23,6 +23,8 @@ All files are in HDF5.
 
   * All files contain a **version number** in `/` (`kwik_version` attribute), which is an integer equal to 2 now.
 
+  * There can be other HDF5 .kwd files with similar structures, containing more specific information related to particular experiments and protocols. This should make possible the compatibility with [Open Ephys](http://www.open-ephys.org).
+
   * The input files the user provides to the programs to generate these data are:
   
       * the **raw data** coming out from the acquisition system, in any proprietary format (NS5, etc.)
@@ -146,6 +148,18 @@ The **KWD** files contain the original recordings (raw and filtered). Each file 
                 param1*
             downsample_factor*
 
+            # The following metadata fields are duplicated from the .kwik files
+            # and are here for convenience only. The KWIK programs will not read
+            # them, they are only there for other programs.
+            name
+            start_time
+            start_sample
+            sample_rate
+            bit_depth
+
+            application_data
+                band_high
+                band_low
 
 ## User files
 
