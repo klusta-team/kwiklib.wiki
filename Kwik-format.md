@@ -165,11 +165,15 @@ The **KWD** files contain the original recordings (raw and filtered). Each file 
 
 ### PRB
 
-This JSON text file describes the probe used for the experiment: its geometry, its topology, and the dead channels.
+This Python script describes the probe used for the experiment: its geometry and topology. It must define a `channel_groups` variable, which is a list where each item is a dictionary with the following keys:
 
-    {
-        "channel_groups": 
-            [
+* channels
+* graph
+* geometry
+
+Example:
+
+    channel_groups = [
                 {
                     "channels": [0, 1, 2, 3],
                     "graph": [[0, 1], [2, 3], ...],
@@ -181,7 +185,6 @@ This JSON text file describes the probe used for the experiment: its geometry, i
                     "geometry": {"4": [0.1, 0.2], "5": [0.3, 0.4], ...}
                 }
             ]
-    }
 
 
 ### PRM
