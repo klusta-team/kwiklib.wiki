@@ -28,6 +28,7 @@ All files are in HDF5.
       * the **raw data** coming out from the acquisition system, in any proprietary format (NS5, etc.)
       * processing parameters (PRM file) and description of the probe (PRB file)
   
+  * There's support for multiple clusterings. By default, there are two clusterings: `main` (manual) and `original` (output of KlustaKwik). More clusterings can be added.
 
 ### KWIK
 
@@ -74,27 +75,29 @@ Below is the structure of the KWIK file.Everything is a group, except fields wit
                 waveforms_filtered
                     hdf5_path* [='{kwx}/channel_groups/X/waveforms_filtered']
             clusters
-                [X]
-                    application_data
-                        klustaviewa
-                            color*
-                    cluster_group*
-                    mean_waveform_raw*
-                    mean_waveform_filtered*
-                    quality_measures
-                        isolation_distance*
-                        matrix_isolation*
-                        refractory_violation*
-                        amplitude*
-                    user_data
-                        ...
+                [clustering_name]
+                    [X]
+                        application_data
+                            klustaviewa
+                                color*
+                        cluster_group*
+                        mean_waveform_raw*
+                        mean_waveform_filtered*
+                        quality_measures
+                            isolation_distance*
+                            matrix_isolation*
+                            refractory_violation*
+                            amplitude*
+                        user_data
+                            ...
             cluster_groups
-                [X]
-                    name*
-                    application_data
-                        klustaviewa
-                            color*
-                    user_data
+                [clustering_name]
+                    [X]
+                        name*
+                        application_data
+                            klustaviewa
+                                color*
+                        user_data
     /recordings
         [X]
             name*
