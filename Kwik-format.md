@@ -57,8 +57,8 @@ Below is the structure of the KWIK file.Everything is a group, except fields wit
                 [X]  # Relative channel index from 0 to shanksize-1
                     name*
                     ignored*
-                    position* (in microns relative to the whole multishank probe)
-                    voltage_gain* (in microvolts)
+                    position* (a pair (x, y) in microns relative to the whole multishank probe)
+                    voltage_gain* (a float32 number, in microvolts)
                     display_threshold*
                     application_data
                         klustaviewa
