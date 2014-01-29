@@ -205,7 +205,7 @@ This Python script defines all parameters necessary for the programs to process,
     NBITS = 16
     VOLTAGE_GAIN = 10.
     WAVEFORMS_NSAMPLES = 20  # or a dictionary {channel_group: nsamples}
-    FETDIM = 3  # or a dictionary {channel_group: fetdim}
+    NFEATURES_PER_CHANNEL = 3  # or a dictionary {channel_group: fetdim}
     # ...
     
     # SpikeDetekt parameters file
