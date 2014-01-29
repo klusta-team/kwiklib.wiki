@@ -200,7 +200,7 @@ This Python script defines all parameters necessary for the programs to process,
     RAW_DATA_FILES = ['n6mab041109blahblah1.ns5', 'n6mab041109blahblah2.ns5']
     PRB_FILE = 'buzsaki32.probe'
     NCHANNELS = 32
-    SAMPLING_FREQUENCY = 20000.
+    SAMPLE_RATE = 20000.
     IGNORED_CHANNELS = [2, 5]
     NBITS = 16
     VOLTAGE_GAIN = 10.
