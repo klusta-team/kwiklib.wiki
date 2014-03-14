@@ -178,20 +178,18 @@ This Python script describes the probe used for the experiment: its geometry and
 
 Example:
 
-    channel_groups = [
-                {
-                    "id": 0,
+    channel_groups = {
+                "0": {
                     "channels": [0, 1, 2, 3],
                     "graph": [[0, 1], [2, 3], ...],
                     "geometry": {0: [0.1, 0.2], 1: [0.3, 0.4], ...}
-                },
-                {
-                    "id": 1,
+                    },
+                "1": {
                     "channels": [4, 5, 6, 7],
                     "graph": [[4, 5], [6, 7], ...],
                     "geometry": {4: [0.1, 0.2], 5: [0.3, 0.4], ...}
-                }
-            ]
+                    }
+            }
 
 
 ### PRM
