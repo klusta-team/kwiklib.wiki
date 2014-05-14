@@ -1,5 +1,8 @@
 # File format specification
 
+
+**Warning: the following specification concerns the upcoming version of the software that has not been officially released yet.**
+
 ## Data files
 
 All files are in HDF5.
