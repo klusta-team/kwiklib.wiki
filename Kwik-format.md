@@ -32,7 +32,7 @@ All files are in HDF5.
   
   * There's support for multiple clusterings. By default, there are two clusterings: `main` (manual) and `original` (output of KlustaKwik). More clusterings can be added.
   
-  * The mapping between the columns in the raw data array (old `.dat` file, or new `.kwd` file), and the channels, is specified in `/recordings/[X]/channel_map`. This Nchannels x 2 array contains, for each column in the raw data array (corresponding to one channel), the corresponding channel group index and the relative channel index within that shank.
+  * The mapping between the columns in the raw data array (old `.dat` file, or new `.kwd` file), and the channels (defined in the probe file), is trivial. In other words, column #i in the raw data array corresponds to channel #i. Channels have absolute indices spanning all shanks.
 
 ### KWIK
 
@@ -104,7 +104,6 @@ Below is the structure of the KWIK file.Everything is a group, except fields wit
     /recordings
         [X]  # Recording index from 0 to Nrecordings-1
             name*
-            channel_map*  # Nchannels x 2 EArray of int16: for each column in the data array, the channel group index, and the relative channel index
             start_time*
             start_sample*
             sample_rate*
