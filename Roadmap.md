@@ -64,6 +64,8 @@ Having the same architecture for both cases is a huge advantage:
 
 * It becomes vastly easier to attract external contributors. It is very hard for new contributors to work on the code of a monolithic GUI. By contrast, it is much easier to contribute on a modular framework. In effect, the exact same framework is used for coding and testing.
 
+* A modular framework like this is more future-proof. A monolithic GUI will need to be updated eventually (example of Klusters with Qt3-Qt4), requiring tremendous and expensive work.
+
 * More philosophically, it is becoming increasingly clear that desktop GUIs are the past, whereas Web applications are the future. It seems hazardous to build a future-proof framework on a dying concept.
 
 Technically, implementing this framework is made possible thanks to IPython 2.0, released in April 2014.
@@ -81,7 +83,9 @@ The IPython notebook is a distributed architecture. There is a server and a clie
 
 In the client, Javascript elements can synchronize transparently with the Python kernel through a robust architecture based on the *Model-View-Controller (MVC)* design pattern (implemented in the *backbone.js* library). This architecture has been very carefully designed and implemented by the IPython developers. It can offer a rock-solid foundation for our interactive spike sorting framework.
 
-This architecture offers many advantages compared to a monolithic Qt-based GUI application like the one we developed in our suite.
+This architecture offers many advantages compared to a collection of command-line scripts and monolithic GUI applications like those we have developed in our current suite.
+
+* **Streamlined workflow**. Having to deal with command-line scripts, Python code, and standalone GUIs in order to experiment with data processing methods tends to disrupt and slow down considerably one's workflow. By contrast, having a unified framework for coding, experimentations, and visualizations is much more convenient, and can help the user focus on their task.
 
 * **No more Qt**. Although extremely powerful, Qt is not particularly easy to use. It is essentially a technology from the past. It is a huge dependency (hundreds of MB) that can be very hard to build and to install on different operating systems. There are some low-level bugs (like segmentation faults) in the Python wrappers, that can be hard to debug and to work around.
 
