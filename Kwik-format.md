@@ -1,5 +1,8 @@
 # File format specification
 
+
+**Warning: the following specification concerns the upcoming version of the software that has not been officially released yet.**
+
 ## Data files
 
 All files are in HDF5.
@@ -200,7 +203,6 @@ This Python script defines all parameters necessary for the programs to process,
     PRB_FILE = 'buzsaki32.probe'
     NCHANNELS = 32
     SAMPLE_RATE = 20000.
-    IGNORED_CHANNELS = [2, 5]
     NBITS = 16
     VOLTAGE_GAIN = 10.
     WAVEFORMS_NSAMPLES = 20  # or a dictionary {channel_group: nsamples}
