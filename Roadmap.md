@@ -46,25 +46,97 @@ Python also has a few weaknesses. We describe how we plan to solve these problem
 
 ## Flexible framework for large-scale electrophysiology
 
+We want to create a flexible framework for large-scale electrophysiology. There are two complementary goals:
+
+* Provide an effective computing environment for experimenting with new ideas, algorithms, implementations, workflows, user interfaces in the context of large-scale electrophysiology (including spike sorting).
+
+* Provide a Web-based framework for building a user-friendly graphical interface for spike sorting (including manual stage and human supervision).
+
+The core idea is that **the *exact same* framework can be used for research experiments in spike sorting algorithms, and for user-exposed graphical interfaces**. In the first case, one would essentially write code interactively, and visualize the results upon request. In the second case, one would not necessarily have to write code: they would open their datasets, and execute different steps by clicking on buttons or by typing extremely simple commands (like `run_filtering()`).
+
+Having the same architecture for both cases is a huge advantage:
+
+* The path from research experiments to user testing is drastically reduced. Once a new algorithm is implemented, it can be immediately tested by end-users who do not need necessarily have any programming background.
+
+* Advanced end-users can perform their own experiments, and they can customize their workflows at will.
+
+* It saves the many man-hours required for building a monolithic GUI that would be hardly extendable. These man-hours can be spent experimenting with new algorithms and workflows.
+
+* It becomes vastly easier to attract external contributors. It is very hard for new contributors to work on the code of a monolithic GUI. By contrast, it is much easier to contribute on a modular framework. In effect, the exact same framework is used for coding and testing.
+
+* More philosophically, it is becoming increasingly clear that desktop GUIs are the past, whereas Web applications are the future. It seems hazardous to build a future-proof framework on a dying concept.
+
+Technically, implementing this framework is made possible thanks to IPython 2.0, released in April 2014.
 
 
 ## Architecture based on IPython
 
+According to the official documentation, *the IPython Notebook is a Web-based interactive computational environment where you can combine code execution, text, mathematics, plots, visualizations and rich media into a single document*. Since version 2.0, it is now possible to create interactive widgets. This new feature is mandatory for the creation of an interactive framework that can combine code and visualizations.
+
+The IPython notebook is a distributed architecture. There is a server and a client. Both can run or not on the same computer.
+
+* The **server** executes an *IPython kernel*. The kernel implements all Python code, executes algorithms, has access to the data, etc.
+
+* The **client** is a Web browser. It exposes an interactive Web page that combines text areas for user input (such as Python code), code outputs, and rich elements like interactive visualizations and graphical widgets. Those include user controls like buttons, sliders, checkboxes, dropdown lists, etc. Those controls can be extended at will. It is also possible to create entirely new controls in HTML and Javascript.
+
+In the client, Javascript elements can synchronize transparently with the Python kernel through a robust architecture based on the *Model-View-Controller (MVC)* design pattern (implemented in the *backbone.js* library). This architecture has been very carefully designed and implemented by the IPython developers. It can offer a rock-solid foundation for our interactive spike sorting framework.
+
+This architecture offers many advantages compared to a monolithic Qt-based GUI application like the one we developed in our suite.
+
+* **No more Qt**. Although extremely powerful, Qt is not particularly easy to use. It is essentially a technology from the past. It is a huge dependency (hundreds of MB) that can be very hard to build and to install on different operating systems. There are some low-level bugs (like segmentation faults) in the Python wrappers, that can be hard to debug and to work around.
+
+* **No more threading**. With a monolithic GUI implemented in a single process, threading is necessary for long-lasting computations that block the UI. Threading is tricky to do right, and it can lead to stochastic bugs that are quite hard to debug. As the famous quote says, *A programmer had a problem. He thought to himself, "I know, I'll solve it with threads!". has Now problems. two he*
+
+* **Remote work becomes possible**. One can work on computer A even if their data and the whole Python software is on computer B (the data can even be on a third computer C). This is because the IPython notebook is based on network protocols (implemented with ZeroMQ, Tornado, and WebSockets).
+
+* **Separation of concerns**. The hard work related to low-level details (protocols, interoperability, etc.) is taken care of by other developers, in the context of popular and well-founded projects (notably IPython, ZeroMQ, etc.)
+
+* **Reproducibility**. The Web page that is the IPython notebook can be saved in a language-agnostic file format based on JSON. This enables one to save all steps performed during a spike sorting session.
+
+* **Diffusion**. An IPython notebook can be shared easily. It is not necessary to have Python installed to *read* a notebook (but it is for writing). A Web browser is enough. All code, text, outputs, interactive visualizations are saved in the notebook.
+
+* **The client may run on mobile devices**. The possibility of touch-friendly graphical interfaces for spike sorting on mobile devices comes for free with this architecture. This is because the Web platform is available on many devices: computers, smartphones, tablets, etc.
+
+* The Web browser is becoming the most popular platform for rich user applications. There are many libraries, and considerable investment in this platform by all major players in the technology industry (Apple, Google, Microsoft, etc.).
+
+* There is some work done in the direction of bringing the whole Python scientific stack to the browser. Notably, Google is working on building Python (including scientific libraries and the IPython notebook) with PNaCl. This would bring a fully standalone Python distribution to Google Chrome.
 
 
 ## Visualization with Vispy
 
+Although we could rely on existing libraries for visualization purposes (matplotlib, d3.js, etc.), we will need to develop our own solution. This is because the amount of data to display can be too big for standard visualization libraries. The idea is to use the power of the Graphics Computing Unit (GPU) for fast interactive visualization of big data.
 
+We have work on this technology for the last two years. Today, developments occur within a collaborative project named Vispy. There are currently 5 core developers and 2 Google Summer of Code students. Although still in its infancy, this library is about to reach the level of maturity required for building our framework. Most of these developments are happening indendently from our spike sorting framework.
+
+One GSoC student is currently working on bringing Vispy to the IPython notebook. Proof-of-concepts have already been done. This work will be one of the foundations for our framework. Yet, other visualization libraries can also be used for small or medium datasets (like Bokeh or mpld3).
+
+There are several methods to bring Vispy to the IPython notebook:
+
+* **VNC-like approach**: the server does all the rendering. It generates PNG images dynamically and sends them to the browser. Conversely, the browser captures user events (like mouse movements) and sends them to Python.
+
+* **WebGL-based approach**: the server implements the visualization logic. The rendering step is done entirely in the browser through WebGL. The server sends OpenGL commands and data buffers to the browser instead of sending bitmap images.
+
+The first approach is adapted to big datasets and light clients.
+
+The second approach is adapted to smaller datasets and more capable clients.
+
+Both approaches will be implemented in Vispy.
 
 
 ## Input/Output
 
+Although we are developing our own file format, we expect our framework to be agnostic with respect to the file format. In particular, the NEO framework should be usable in this context.
+
+The idea is to provide a very simple common interface for accessing various types of data.
 
 
 
 
+## Related work
 
-
-
+* [Spyke and co](http://journal.frontiersin.org/Journal/10.3389/neuro.11.009.2008/abstract)
+* [NEO](http://pythonhosted.org/neo/) (focused on data)
+* [OpenElectrophy](https://github.com/OpenElectrophy/OpenElectrophy)
+* [Stimfit](https://github.com/neurodroid/stimfit)
 
 
