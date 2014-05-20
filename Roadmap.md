@@ -89,7 +89,7 @@ This architecture offers many advantages compared to a collection of command-lin
 
 * **No more Qt**. Although extremely powerful, Qt is not particularly easy to use. It is essentially a technology from the past. It is a huge dependency (hundreds of MB) that can be very hard to build and to install on different operating systems. There are some low-level bugs (like segmentation faults) in the Python wrappers, that can be hard to debug and to work around.
 
-* **No more threading**. With a monolithic GUI implemented in a single process, threading is necessary for long-lasting computations that block the UI. Threading is tricky to do right, and it can lead to stochastic bugs that are quite hard to debug. As the famous quote says, *A programmer had a problem. He thought to himself, "I know, I'll solve it with threads!". has Now problems. two he*
+* **No more threading**. With a decoupled architecture, long-lasting computations can block the kernel without blocking the UI. By contrast, with a monolithic GUI implemented in a single process, threading is necessary for long-lasting computations that block the UI. Threading is tricky to do right, and it can lead to stochastic bugs that are quite hard to debug. As the famous quote says, *A programmer had a problem. He thought to himself, "I know, I'll solve it with threads!". has Now problems. two he*
 
 * **Remote work becomes possible**. One can work on computer A even if their data and the whole Python software is on computer B (the data can even be on a third computer C). This is because the IPython notebook is based on network protocols (implemented with ZeroMQ, Tornado, and WebSockets).
 
