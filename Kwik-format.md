@@ -53,6 +53,7 @@ Below is the structure of the KWIK file.Everything is a group, except fields wit
     /channel_groups
         [X]  # Absolute channel group index from 0 to Nchannelgroups-1
             name*
+            channel_order*  # ordered list of channels, as specified in the PRB file
             adjacency_graph* [Kx2 array of integers]
             application_data
             user_data
