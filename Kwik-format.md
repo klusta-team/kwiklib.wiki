@@ -1,7 +1,7 @@
 # File format specification
 
 
-**Warning: the following specification concerns the upcoming version of the software that has not been officially released yet.**
+**Warning: the following specification concerns v0.3+ of the [KlustaSuite](https://github.com/klusta-team/example).**
 
 ## Data files
 
@@ -183,9 +183,9 @@ Example:
 
     channel_groups = {
                 "0": {
-                    "channels": [0, 1, 2, 3],
-                    "graph": [[0, 1], [2, 3], ...],
-                    "geometry": {0: [0.1, 0.2], 1: [0.3, 0.4], ...}
+                    "channels": [0, 1, 2, 3],  # list of channels to keep
+                    "graph": [[0, 1], [2, 3], ...],  # list of pairs of connected (nearby) channels
+                    "geometry": {0: [0.1, 0.2], 1: [0.3, 0.4], ...}  # (x,y) coordinates of each channel (for visualization purposes only)
                     },
                 "1": {
                     "channels": [4, 5, 6, 7],
@@ -200,7 +200,7 @@ Example:
 This Python script defines all parameters necessary for the programs to process, open and display the data.
 
     EXPERIMENT_NAME = 'myexperiment'
-    RAW_DATA_FILES = ['n6mab041109blahblah1.ns5', 'n6mab041109blahblah2.ns5']
+    RAW_DATA_FILES = ['n6mab041109blahblah1.dat', 'n6mab041109blahblah2.dat']
     PRB_FILE = 'buzsaki32.probe'
     NCHANNELS = 32
     SAMPLE_RATE = 20000.
@@ -210,6 +210,9 @@ This Python script defines all parameters necessary for the programs to process,
     NFEATURES_PER_CHANNEL = 3  # or a dictionary {channel_group: fetdim}
     # ...
     
-    # SpikeDetekt parameters file
+    # SpikeDetekt parameters
     # ...
 
+
+    # KlustaKwik parameters
+    # ...
