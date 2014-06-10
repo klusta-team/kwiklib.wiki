@@ -6,7 +6,7 @@
 
 You can open the Kwik files in recent versions of MATLAB (they have [native support for HDF5](http://www.mathworks.fr/fr/help/matlab/hdf5.html)).
 
-To read the spike times and cluster numbers, open the `.kwik` file and do:
+To read the spike times and cluster numbers, type (`filename` is the `.kwik` file):
 
 ```matlab
 hdf5read(filename, '/channel_groups/0/spikes/time_samples');
