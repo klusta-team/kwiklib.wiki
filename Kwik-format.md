@@ -194,12 +194,12 @@ This Python script describes the probe used for the experiment: its geometry and
 Example:
 
     channel_groups = {
-                "0": {
+                0: {
                     "channels": [0, 1, 2, 3],  # list of channels to keep
                     "graph": [[0, 1], [2, 3], ...],  # list of pairs of connected (nearby) channels
                     "geometry": {0: [0.1, 0.2], 1: [0.3, 0.4], ...}  # (x,y) coordinates of each channel (for visualization purposes only)
                     },
-                "1": {
+                1: {
                     "channels": [4, 5, 6, 7],
                     "graph": [[4, 5], [6, 7], ...],
                     "geometry": {4: [0.1, 0.2], 5: [0.3, 0.4], ...}
