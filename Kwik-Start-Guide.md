@@ -1,3 +1,5 @@
+> **WARNING: this page is outdated, [go here for the latest instructions](https://github.com/klusta-team/example)**
+
 # Getting started with KwikKonvert
 The command-line tool KwikKonvert is the first step in working with the new Kwik file format. Currently, it accepts NS5 and DAT files, and takes all its parameters from a .PRM file. (For more information on the new format, go to [[Kwik format]]).
 
