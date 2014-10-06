@@ -111,7 +111,7 @@ Below is the structure of the KWIK file.Everything is a group, except fields wit
                             ...
             cluster_groups
                 [clustering_name]
-                    [X]  # Cluster number from 0 to Nclusters-1 (unique within a given channel group & clustering name)
+                    [X]  # Cluster group number
                         name*
                         application_data
                             klustaviewa
