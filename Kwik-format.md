@@ -191,6 +191,8 @@ This Python script describes the probe used for the experiment: its geometry and
 * graph
 * geometry
 
+**Note**: the channel order used in the dat file is specified in the `channels` property (the order matters).
+
 Example:
 
     channel_groups = {
